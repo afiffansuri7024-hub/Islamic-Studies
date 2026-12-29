@@ -1,0 +1,27 @@
+:root{--bg:#f3f7f5;--card:#fff;--ink:#17302a;--green:#1b4d3e;--gold:#c49a3a;--soft:#e3eee9;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1f1a;--card:#162d26;--ink:#e6f0ec;--green:#8fcdb7;--gold:#e0bd69;--soft:#1f3d34;--on:#0e1f1a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1f1a;--card:#162d26;--ink:#e6f0ec;--green:#8fcdb7;--gold:#e0bd69;--soft:#1f3d34;--on:#0e1f1a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.65 'Readex Pro',system-ui,sans-serif}
+main,nav{max-width:760px;margin:auto;padding:16px}
+h1,h2,h3{color:var(--green);line-height:1.25}h1{font-size:2rem;margin:.3em 0}h2{margin:36px 0 10px;font-size:1.35rem;border-bottom:2px solid var(--gold);padding-bottom:6px}
+b,strong{font-weight:600}
+nav,.row{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{font:400 .92rem 'Readex Pro',system-ui,sans-serif;background:var(--card);color:var(--ink);border:1.5px solid var(--soft);border-radius:8px;padding:8px 14px;cursor:pointer;text-decoration:none}
+button[aria-pressed=true],.btn.on{background:var(--green);color:var(--on);border-color:var(--green)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.box,details{background:var(--card);border-radius:10px;padding:14px 16px;margin:10px 0}
+.tip{border-left:5px solid var(--gold)}
+summary{cursor:pointer;font-weight:600;color:var(--green)}
+.hero{text-align:center}.ar{font-size:4rem;color:var(--gold);line-height:1.5}
+.ch{display:block;width:100%;text-align:left;margin:8px 0;padding:16px;border-left:6px solid var(--gold)}
+.ch:disabled{opacity:.55;cursor:default;border-left-color:var(--soft)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;min-width:560px;width:100%;background:var(--card);font-size:.9rem}
+td,th{border:1px solid var(--soft);padding:8px;text-align:left;vertical-align:top}.hl{background:var(--soft);font-weight:400}
+.card{width:100%;min-height:230px;font-size:1.4rem;border:3px double var(--gold);border-radius:18px}
+.right{background:#1f7a4d!important;color:#fff!important}.wrong{background:#a63d3d!important;color:#fff!important}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}
+progress{width:100%;accent-color:var(--gold);height:14px}
+label{display:flex;gap:10px;background:var(--card);padding:12px;margin:6px 0;border-radius:8px;cursor:pointer}
+.stage{display:block;margin:6px auto;width:100%}
+[hidden]{display:none!important}
