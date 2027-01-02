@@ -1,27 +1,571 @@
-:root{--bg:#f3f7f5;--card:#fff;--ink:#17302a;--green:#1b4d3e;--gold:#c49a3a;--soft:#e3eee9;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1f1a;--card:#162d26;--ink:#e6f0ec;--green:#8fcdb7;--gold:#e0bd69;--soft:#1f3d34;--on:#0e1f1a;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#0e1f1a;--card:#162d26;--ink:#e6f0ec;--green:#8fcdb7;--gold:#e0bd69;--soft:#1f3d34;--on:#0e1f1a;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.65 'Readex Pro',system-ui,sans-serif}
-main,nav{max-width:760px;margin:auto;padding:16px}
-h1,h2,h3{color:var(--green);line-height:1.25}h1{font-size:2rem;margin:.3em 0}h2{margin:36px 0 10px;font-size:1.35rem;border-bottom:2px solid var(--gold);padding-bottom:6px}
-b,strong{font-weight:600}
-nav,.row{display:flex;gap:8px;flex-wrap:wrap}
-button,.btn{font:400 .92rem 'Readex Pro',system-ui,sans-serif;background:var(--card);color:var(--ink);border:1.5px solid var(--soft);border-radius:8px;padding:8px 14px;cursor:pointer;text-decoration:none}
-button[aria-pressed=true],.btn.on{background:var(--green);color:var(--on);border-color:var(--green)}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.box,details{background:var(--card);border-radius:10px;padding:14px 16px;margin:10px 0}
-.tip{border-left:5px solid var(--gold)}
-summary{cursor:pointer;font-weight:600;color:var(--green)}
-.hero{text-align:center}.ar{font-size:4rem;color:var(--gold);line-height:1.5}
-.ch{display:block;width:100%;text-align:left;margin:8px 0;padding:16px;border-left:6px solid var(--gold)}
-.ch:disabled{opacity:.55;cursor:default;border-left-color:var(--soft)}
-.scroll{overflow-x:auto}table{border-collapse:collapse;min-width:560px;width:100%;background:var(--card);font-size:.9rem}
-td,th{border:1px solid var(--soft);padding:8px;text-align:left;vertical-align:top}.hl{background:var(--soft);font-weight:400}
-.card{width:100%;min-height:230px;font-size:1.4rem;border:3px double var(--gold);border-radius:18px}
-.right{background:#1f7a4d!important;color:#fff!important}.wrong{background:#a63d3d!important;color:#fff!important}
-.opt{display:block;width:100%;text-align:left;margin:6px 0}
-progress{width:100%;accent-color:var(--gold);height:14px}
-label{display:flex;gap:10px;background:var(--card);padding:12px;margin:6px 0;border-radius:8px;cursor:pointer}
-.stage{display:block;margin:6px auto;width:100%}
-[hidden]{display:none!important}
+/* Islamic Studies Grade 9 — Interactive Notes Stylesheet */
+:root {
+  box-sizing: border-box;
+  padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body,
+.topic {
+  --bg: #f8f9f7;
+  --card: #fff;
+  --ink: #22261f;
+  --mute: #6b7264;
+  --line: #e6e9e1;
+  --a: hsl(var(--h) 58% 31%);
+  --on: #fff;
+  --soft: hsl(var(--h) 45% 96%);
+}
+
+body {
+  --h: 130;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.75 "DM Sans", system-ui, sans-serif;
+}
+
+:root[data-theme="dark"] :is(body, .topic) {
+  --bg: #121510;
+  --card: #1b1f18;
+  --ink: #e9ede4;
+  --mute: #a4ad9a;
+  --line: #30362b;
+  --a: hsl(var(--h) 60% 72%);
+  --on: #101308;
+  --soft: hsl(var(--h) 20% 17%);
+}
+
+header,
+main {
+  max-width: 820px;
+  margin: auto;
+  padding: 14px 16px;
+}
+
+header {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+header a {
+  margin-right: auto;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+button {
+  font: 500 14px "DM Sans", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+button.on,
+.pri {
+  background: var(--a);
+  color: var(--on);
+  border-color: var(--a);
+}
+
+:focus-visible {
+  outline: 3px solid var(--a);
+}
+
+h1,
+h2 {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 6vw, 2.5rem);
+  margin: 6px 0;
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+h3 {
+  color: var(--a);
+  font-size: 1.05rem;
+  margin: 28px 0 6px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--soft);
+}
+
+p {
+  margin: 4px 0;
+  white-space: pre-line;
+}
+
+b {
+  font-weight: 600;
+}
+
+small {
+  display: block;
+  color: var(--mute);
+  font-weight: 600;
+  font-size: 0.82rem;
+  white-space: pre-line;
+}
+
+.cap {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 20px;
+}
+
+.ar {
+  font: 400 1.7rem/2.2 "Amiri Quran", Amiri, serif;
+  text-align: right;
+}
+
+.hero {
+  text-align: center;
+  padding: 30px 20px;
+  border-radius: 20px;
+  color: #fff;
+  background: linear-gradient(145deg, hsl(var(--h) 55% 28%), hsl(var(--h) 45% 40%));
+}
+
+.hero p {
+  margin: 0;
+}
+
+.badge {
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.topics {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.topic {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  border-radius: 16px;
+  border-top: 4px solid var(--a);
+  padding: 20px;
+}
+
+.topic:hover {
+  background: var(--soft);
+}
+
+.topic b {
+  font-size: 1.1rem;
+  color: var(--a);
+  line-height: 1.35;
+}
+
+nav {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 10px 0;
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 5;
+  background: var(--bg);
+}
+
+nav button {
+  flex: none;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--bg);
+  z-index: 10;
+}
+
+.tools,
+.row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+
+section,
+.intro {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 8px 24px 20px;
+  margin: 20px 0;
+  scroll-margin-top: calc(64px + env(safe-area-inset-top, 0px));
+  overflow-wrap: anywhere;
+}
+
+.intro {
+  padding-top: 12px;
+}
+
+section {
+  border-top: 4px solid var(--a);
+}
+
+.acc {
+  display: flex;
+  width: 100%;
+  gap: 14px;
+  align-items: center;
+  text-align: left;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: 12px 0;
+}
+
+.acc strong {
+  font: 400 1.4rem/1.3 "DM Serif Display", Georgia, serif;
+}
+
+.num {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 99px;
+  display: grid;
+  place-items: center;
+  background: var(--a);
+  color: var(--on);
+  font-weight: 600;
+}
+
+.chev {
+  margin-left: auto;
+  font-style: normal;
+  color: var(--mute);
+}
+
+section:not(.open) .panel {
+  display: none;
+}
+
+section:not(.open) {
+  padding-bottom: 8px;
+}
+
+.kv {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.k {
+  font-weight: 600;
+  color: var(--a);
+  white-space: pre-line;
+}
+
+.k p {
+  margin: 0;
+}
+
+.v {
+  min-width: 0;
+}
+
+.v > p:first-child {
+  margin-top: 0;
+}
+
+@media (min-width: 700px) {
+  .kv:not(.box):not(:has(.ar)) {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    gap: 20px;
+  }
+}
+
+.cards > .tile {
+  margin: 8px 0;
+}
+
+.f {
+  margin-bottom: 8px;
+}
+
+.box {
+  background: var(--soft);
+  border: 0;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: 14px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.grid:has(.kv) {
+  display: block;
+}
+
+.tile {
+  background: var(--soft);
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+.tile .ar {
+  font-size: 1.4rem;
+}
+
+.pt {
+  margin: 8px 0;
+}
+
+.li {
+  position: relative;
+  padding-left: 20px;
+}
+
+.li::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 0.75em;
+  width: 6px;
+  height: 6px;
+  border-radius: 9px;
+  background: var(--a);
+}
+
+.ck {
+  display: flex;
+  gap: 10px;
+  margin: 8px 0;
+  cursor: pointer;
+}
+
+.ck input:checked + span {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.card.q {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  margin: 12px 0;
+}
+
+h4 {
+  margin: 0 0 6px;
+}
+
+.opt {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 6px 0;
+  border-radius: 10px;
+}
+
+.opt.ok {
+  background: #1b7f4b;
+  color: #fff;
+  border-color: #1b7f4b;
+}
+
+.opt.no {
+  background: #b23a48;
+  color: #fff;
+  border-color: #b23a48;
+}
+
+details {
+  margin: 12px 0;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--a);
+}
+
+.end {
+  text-align: right;
+  margin-top: 16px;
+}
+
+.recall #body .k {
+  cursor: pointer;
+}
+
+.recall #body .k::after {
+  content: "  +";
+  color: var(--mute);
+}
+
+.recall #body .kv:not(.show) > .v {
+  display: none;
+}
+
+.recall #body .show > .k::after {
+  content: "  \2212";
+}
+
+#up {
+  position: fixed;
+  right: 16px;
+  bottom: 0;
+  margin-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 4px 14px #0003;
+}
+
+dialog {
+  width: min(640px, 94vw);
+  max-height: 86vh;
+  overflow: auto;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 20px;
+}
+
+dialog::backdrop {
+  background: #0008;
+}
+
+dialog > button[data-act="close"] {
+  margin-top: 12px;
+}
+
+.intro .kv {
+  display: block;
+}
+
+.kv.s.s {
+  display: block;
+}
+
+.s > .k {
+  display: inline;
+  color: inherit;
+  font-weight: 500;
+}
+
+.s > .v {
+  display: inline;
+}
+
+.s > .v > p {
+  display: inline;
+}
+
+.s > .v::before {
+  content: " ";
+}
+
+.recall #body .kv.s:not(.show) > .v {
+  display: none;
+}
+
+.by {
+  display: none;
+}
+
+@media print {
+  header,
+  nav,
+  .tools,
+  .end,
+  #up,
+  dialog,
+  .chev,
+  body::before {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+    font-size: 12px;
+  }
+
+  main {
+    max-width: none;
+    padding: 0;
+  }
+
+  .by {
+    display: block;
+  }
+
+  .hero {
+    padding: 14px;
+    border-radius: 12px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  section,
+  .intro {
+    border-radius: 10px;
+    padding: 4px 14px 10px;
+    margin: 10px 0;
+  }
+
+  .acc,
+  h3,
+  .cap {
+    break-after: avoid;
+  }
+
+  .kv,
+  .box,
+  .tile,
+  .card.q,
+  .pt {
+    break-inside: avoid;
+  }
+
+  .box:has(.f) {
+    break-inside: auto;
+  }
+
+  .ar {
+    font-size: 1.35rem;
+  }
+
+  .opt {
+    padding: 4px 10px;
+    margin: 3px 0;
+  }
+}
